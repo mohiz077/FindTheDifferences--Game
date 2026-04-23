@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'>
+    <title>Find The Differences</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Global Persistent Background Effects -->
+    <div class="global-effects">
+        <div class="smoke-bg"></div>
+        <!-- Parallax Particles -->
+        <div class="parallax-particles">
+            <div class="parallax-group p-g1"></div>
+            <div class="parallax-group p-g2"></div>
+            <div class="parallax-group p-g3"></div>
+            <div class="parallax-group p-g4"></div>
+            <div class="parallax-group p-g5"></div>
+            <div class="parallax-group p-g6"></div>
+        </div>
+    </div>
+
+    <!-- Expanding Theme Overlay -->
+    <div id="theme-overlay" class="theme-overlay"></div>
+
+    <!-- Global Top Controls -->
+    <div class="top-controls">
+        <button id="btn-theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
+        <button id="btn-mute-toggle" class="icon-btn" title="Mute/Unmute">🔊</button>
+    </div>
+
+    <div class="app-container">
+        <!-- SVG Defs for Metallic Lock Shine -->
+        <svg width="0" height="0" style="position: absolute; pointer-events: none;">
+            <defs>
+                <linearGradient id="metalShineDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#cbd5e1" />
+                    <stop offset="30%" stop-color="#94a3b8" />
+                    <stop offset="50%" stop-color="#ffffff" />
+                    <stop offset="70%" stop-color="#64748b" />
+                    <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="metalShineLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="30%" stop-color="#cbd5e1" />
+                    <stop offset="50%" stop-color="#ffffff" />
+                    <stop offset="70%" stop-color="#94a3b8" />
+                    <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active start-screen-layout">
+            <!-- Static Character Image -->
+            <img src="assets/images/characters_low_poly.png" class="start-character-static" alt="Character">
+
+            <h1 class="auto-rainbow-title">Find The Differences</h1>
+            <p class="minimal-subtitle auto-wiggle-subtitle">Finding differences is easy... if you actually use your
+                eyes! 😉</p>
+
+            <button id="btn-play" class="neon-jello-btn">START THE EYE-TORTURE</button>
+        </div>
+
+        <!-- Level Select Screen -->
+        <div id="level-select-screen" class="screen">
+            <!-- Floating Orbs Background -->
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+
+            <h1 class="auto-rainbow-title mission-title">SELECT PUZZLE</h1>
+
+            <div class="pagination-container">
+                <button id="btn-prev-page" class="icon-btn sci-fi-nav" title="Previous Page">&lt;</button>
+                <div class="level-grid" id="level-grid">
+                    <!-- Dynamically populated via JS -->
+                </div>
+                <button id="btn-next-page" class="icon-btn sci-fi-nav" title="Next Page">&gt;</button>
+            </div>
+
+            <button id="btn-back-start" class="btn btn-secondary" style="position:relative; z-index:10;">Back to
+                Main</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen game-wrapper">
+            <header>
+                <div class="header-top">
+                    <button id="btn-back-menu" class="btn btn-secondary btn-small">Back to Menu</button>
+                    <h1 id="level-title">Level 1</h1>
+                </div>
+                <div class="stats-panel">
+                    <div class="stat-box">
+                        <span class="stat-label">Differences Found</span>
+                        <span class="stat-value" id="counter">0 / 0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Chances</span>
+                        <span class="stat-value" id="lives-counter" style="font-size: 1.5rem;">❤️❤️❤️</span>
+                    </div>
+                </div>
+                <div id="game-message">
+                    <span id="game-message-text">Level Complete! 🎉</span>
+                    <div style="display:flex; gap:10px;">
+                        <button id="btn-next-level" class="btn btn-small btn-success">Next Level</button>
+                        <button id="btn-try-again" class="btn btn-small"
+                            style="display:none; background:#ef4444; color:white;">Try Again</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="game-board">
+                <div class="image-wrapper">
+                    <h3>Original Image</h3>
+                    <div class="image-container" id="original-container">
+                        <img id="original-image" src="" alt="Original">
+                    </div>
+                </div>
+
+                <div class="image-wrapper">
+                    <h3>Modified Image</h3>
+                    <div class="image-container interactive" id="modified-container">
+                        <img id="modified-image" src="" alt="Modified">
+                    </div>
+                    <p class="instruction">Click on the differences here!</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Include the game logic script -->
+    <script src="game.js"></script>
+</body>
+
+</html>
+
+</html>
+
+</html>
