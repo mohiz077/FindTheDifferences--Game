@@ -1163,11 +1163,19 @@ body:has(#start-screen.active) .parallax-particles {
     height: 100vh !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
     align-items: center !important;
-    padding: 20px !important;
     box-sizing: border-box !important;
     margin: 0 !important;
+  }
+
+  #level-select-screen.active {
+    justify-content: space-between !important;
+    padding: 30px 10px 20px 10px !important;
+  }
+
+  #game-screen.active {
+    justify-content: center !important;
+    padding: 20px !important;
   }
 
   /* --- Start Screen Adjustments --- */
@@ -1185,23 +1193,34 @@ body:has(#start-screen.active) .parallax-particles {
   /* --- Level Select Fix --- */
   #level-select-screen .mission-title {
     text-align: center;
-    margin: 0 auto 2rem auto !important; /* Space so it doesn't touch buttons */
+    margin: 10px auto 0 auto !important;
+    width: 100%;
   }
 
   .pagination-container {
     width: 100%;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    margin: auto 0 !important;
+    padding: 0 5px;
+    box-sizing: border-box;
   }
 
   .level-grid {
-    width: calc(100% - 40px) !important;
-    max-width: 400px;
+    flex: 1;
+    width: 85% !important;
+    max-width: none !important;
     grid-template-columns: repeat(3, 1fr) !important;
     gap: 15px !important;
-    padding: 15px !important;
-    margin: 0 auto !important;
+    padding: 20px !important;
+    margin: 0 10px !important;
+    border-radius: 20px !important;
+  }
+
+  .sci-fi-nav {
+    font-size: 1.5rem !important;
+    padding: 0.5rem 0.8rem !important;
   }
 
   .level-btn {
@@ -1221,7 +1240,7 @@ body:has(#start-screen.active) .parallax-particles {
   }
 
   #btn-back-start {
-    margin: auto auto 15px auto !important;
+    margin: 0 auto 10px auto !important;
     display: block;
     text-align: center;
   }
@@ -1303,15 +1322,15 @@ body:has(#start-screen.active) .parallax-particles {
   }
 
   .top-controls {
-    top: 10px;
-    right: 10px;
+    top: 15px;
+    right: 15px;
     gap: 15px;
   }
 
   .icon-btn {
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
   }
 }
 
